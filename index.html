@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A birthday surprise for you</title>
+<meta name="claude:search" content="A cute birthday invitation page. Tap through a birthday message, then accept an invitation to spend the day together and pick some plans. Soft pink card style.">
+<style>
+:root{box-sizing:border-box;--bg:#ffe8ee;--card:#fff;--ink:#4a2535;--pink:#c93d6b;--soft:#fff0f4;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1520;--card:#3b1f2d;--ink:#ffe8ee;--soft:#4d293b}}
+:root[data-theme="dark"]{--bg:#2a1520;--card:#3b1f2d;--ink:#ffe8ee;--soft:#4d293b}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"Segoe UI",system-ui,sans-serif;text-align:center}
+main{background:var(--card);border-radius:28px;padding:32px 24px;max-width:380px;width:100%;box-shadow:0 12px 30px #0002}
+h1{font-size:1.6rem;line-height:1.25;margin:8px 0}
+.big{font-size:3.5rem}
+button{font:inherit;border:0;border-radius:99px;padding:10px 22px;margin:6px;cursor:pointer;background:var(--pink);color:#fff}
+.pick{background:var(--soft);color:var(--ink)}
+.pick[aria-pressed="true"]{background:var(--pink);color:#fff}
+section[hidden]{display:none}
+body{background:radial-gradient(#fff8 3px,transparent 4px) 0 0/34px 34px,var(--bg);overflow-x:hidden}
+main{position:relative;z-index:1;border:4px dashed #f4a6bd;border-radius:36px;animation:pop .5s}
+main::before{content:"🎀";position:absolute;top:-28px;left:50%;translate:-50%;font-size:2.6rem}
+section:not([hidden]){animation:pop .45s}
+.big{animation:bob 1.6s ease-in-out infinite alternate}
+h1{color:var(--pink)}
+button{background:var(--pink);box-shadow:0 5px 0 #8f2449;font-weight:700}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #8f2449}
+.heart{position:fixed;bottom:-40px;animation:up 9s linear infinite;pointer-events:none}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes bob{to{transform:translateY(-8px) rotate(4deg)}}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<div class="big">💌</div>
+<h1>Hi princess, you have a little surprise</h1>
+<button data-next>Open it</button>
+</section>
+<section hidden>
+<div class="big">🎂</div>
+<h1>Happy birthday, Maralgoo!</h1>
+<p>(I know it’s not your birthday yet, but hang in there with me!) Let’s have a super fun, unforgettable day! 🎉 I’ll try my best, but fair warning: I’m not an experienced guide, and I don’t even know that much of the city myself. So if we get lost, we’ll call it an adventure 🗺️😅</p>
+<button data-next>There’s more…</button>
+</section>
+<section hidden>
+<div class="big">🌷</div>
+<h1>What time should we meet?</h1>
+<p>The day I’m planning for you starts when you say.</p>
+<button data-next>10:00</button>
+<button data-next>11:00</button>
+<button data-next>12:00</button>
+<button data-next>13:00</button>
+</section>
+<section hidden>
+<div class="big">🥰</div>
+<h1>Yay, it’s a plan!</h1>
+<p id="plan"></p>
+<p>jich en zuger zahia shu bi daldiiig hardgu tul chinii songsn tsagiiig endes medeh arrgu, muhus nadad songssn tsagaa yvulj hairlarai 😆</p>
+</section>
+</main>
+<script>
+const s=[...document.querySelectorAll('section')];let i=0;
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{
+s[i].hidden=true;s[++i].hidden=false;
+if(i===3)document.getElementById('plan').textContent='See you at '+b.textContent+', princess!'});
+s.slice(1).forEach(sec=>{const p=document.createElement('p'),b=document.createElement('button');b.className='pick';b.textContent='← Back';b.onclick=()=>{s[i].hidden=true;s[--i].hidden=false};p.append(b);sec.append(p)});
+for(let k=0;k<14;k++){const e=document.createElement('span');e.className='heart';e.textContent=['💗','🌸','✨','💕'][k%4];e.style.left=(k*7+2)+'%';e.style.animationDelay=(-k*1.7%9)+'s';document.body.append(e)}
+</script>
+</body>
+</html>
